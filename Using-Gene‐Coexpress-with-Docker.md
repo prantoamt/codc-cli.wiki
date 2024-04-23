@@ -28,7 +28,7 @@ Replace `/path/to/your/data` with the full path to the directory containing your
 
 The `--rm` flag automatically removes the container when it exits, and `-v` mounts the host directory to the container directory. Replace `your-image-name` with the name you gave your Docker image during the build process.
 
-The arguments following `your-image-name` are passed to the `gene-coexpress` tool. Adjust the file names and paths as per your dataset.
+The arguments following `your-image-name` are passed to the `gene-coexpress` tool. Adjust the file names and paths as per your dataset. For a detailed parameter explanation, read [this](https://github.com/prantoamt/gene-coexpress/wiki/Parameter-Reference) page.
 
 ## Retrieving Output Files
 The output files will be written to the mounted directory on your host machine, allowing you to access them even after the Docker container has been removed.
