@@ -62,10 +62,10 @@
 
 - **Output Formation**:
   * A network.tsv file: tab-separated file that contains all edges (row-wise) with the following columns:
-        * First column target: Target of the edge
-        * Second column regulator: Source of the edge
-        * Third column condition: Condition that the edge belongs to
-        * Fourth column weight: Weight of the edge (Divergence in their joint distribution)
+  * First column target: Target of the edge
+  * Second column regulator: Source of the edge
+  * Third column condition: Condition that the edge belongs to
+  * Fourth column weight: Weight of the edge (Divergence in their joint distribution)
   
 - **Output Utilization**:
   - Use this network as a basis for further biological analysis or integration into larger bioinformatics workflows.
