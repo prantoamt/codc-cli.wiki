@@ -27,7 +27,7 @@
 **Step 1: Data Preparation**
 
 - **Input Requirements**: 
-    * Input file 1: Path to a tab-separated file that contains the expression for condition 1. First column is named 'Gene' and contains the gene names. All following columns are named after a sample/cell and contain the normalized gene expression for each respective gene for the given 
+    * Input file 1: Path to a tab-separated file that contains the expression for condition 1. First column is named 'Gene' and contains the gene names. All following columns are named after a sample/cell and contain gene expression for each respective gene for the given 
         sample/cell
     * Input file 2: Path to a tab-separated file that contains the for condition 2. Structure same as file 1.
     * Output path: String of the output directory. The directory must exist before the execution of the script!
