@@ -11,6 +11,8 @@ To help you make the most of this resource, the Wiki is organized into several k
 
 - **[Installation Guide](https://github.com/prantoamt/gene-coexpress/wiki/Installation-Guide)**: Find step-by-step instructions to set up and run the Gene-Coexpress tool in your computing environment. This section ensures you have all the necessary information to get started without any hitches, including system requirements and dependency management.
 
+- **[Using Gene‐Coexpress with Docker](https://github.com/prantoamt/gene-coexpress/wiki/Using-Gene%E2%80%90Coexpress-with-Docker)**: Find step-by-step instructions to run the Gene-Coexpress tool using docker.
+
 - **[Usage Examples](https://github.com/prantoamt/gene-coexpress/wiki/Usage-Examples)**: This page provides practical examples and tutorials on how to use the tool with your data. It includes command-line arguments, configuration options, and tips to optimize your analysis.
 
 - **Parameter Reference**: Delve into detailed descriptions of all parameters and options available in the Gene-Coexpress tool. Understanding these parameters will help you customize the analysis to suit your specific research needs.
