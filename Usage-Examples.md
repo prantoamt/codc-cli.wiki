@@ -14,25 +14,7 @@ pdm run dc_copula_cli.py --inputfile_1 /path/to/your/tumor_data.tsv --inputfile_
 
 #### Parameters Explained
 
-- `--inputfile_1`: Specifies the path to the TSV file containing gene expression data for the first condition, typically representing a disease state like tumor.
-- `--inputfile_2`: Specifies the path to the TSV file containing gene expression data for the second condition, typically a normal or control state.
-- `--output_path`: Defines the directory where the output file, named `network.tsv`, will be saved. This file contains the computed differential coexpression network.
-
-### Configuring the Analysis
-
-Gene-coexpress allows for several configuration options to fine-tune the analysis:
-
-- `--ties_method`: Chooses the method for handling ties in the ranking of data points. Options include:
-  - `'average'`: Assigns the average rank to tied values (default).
-  - `'max'`: Assigns the maximum rank to all tied values.
-- `--smoothing`: Selects the smoothing technique to apply to the empirical copula, affecting the granularity of the dependency modeling:
-  - `'none'`: No smoothing, uses the raw empirical copula.
-  - `'beta'`: Applies a beta distribution smoothing.
-  - `'checkerboard'`: Utilizes a checkerboard smoothing technique for more robust dependency modeling.
-- `--ks_stat_method`: Determines the method used to calculate the Kolmogorov-Smirnov statistic, influencing how the differential expression is quantified:
-  - `'asymp'`: Uses asymptotic distributions for the test statistic.
-  - `'auto'`: Automatically chooses the best method based on the data.
-  - `'exact'`: Uses exact distributions, suitable for smaller datasets.
+For a detailed parameter explanation, read [this](https://github.com/prantoamt/gene-coexpress/wiki/Parameter-Reference) page.
 
 ### Example Analysis
 
