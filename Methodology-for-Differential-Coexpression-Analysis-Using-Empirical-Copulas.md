@@ -5,10 +5,10 @@
 - **Definition**: A copula is a statistical tool used to describe the dependency between random variables. The empirical copula, specifically, captures the joint distribution of two or more variables by transforming their margins to uniform distributions on the interval [0, 1].
   
 - **Mathematical Formulation**:
-  
-![Bildschirmfoto 2024-04-23 um 10 59 51](https://github.com/prantoamt/gene-coexpress/assets/17933690/c1e5c036-e64f-4a60-a9e2-dc155ff7fd96)
 
-  where \(U\) and \(V\) are the uniform transformations (pseudo-observations) of the original variables \(X\) and \(Y\), representing gene expressions.
+  $C(u, v) = \text{Prob}(U \leq u, V \leq v)$ [_equation (1)_]
+
+  where $U$ and $V$ are the uniform transformations (pseudo-observations) of the original variables $X$ and $Y$, representing gene expressions.
 
 **2. Measuring Differential Expression with the KS Test**
 
@@ -16,21 +16,21 @@
   
 - **Mathematical Description**:
   
-![Bildschirmfoto 2024-04-23 um 11 01 32](https://github.com/prantoamt/gene-coexpress/assets/17933690/0c37bc24-44f6-44b2-b808-85944ff2871d)
+  $D = \sup_x |F_{1,n}(x) - F_{2,n}(x)|$ [_equation (2)_]
 
-  where \(F_{1,n}\) and \(F_{2,n}\) are the empirical distribution functions of the gene pair under the first and second conditions, respectively.
+  where $F_{1,n}$ and $F_{2,n}$ are the empirical distribution functions of the gene pair under the first and second conditions, respectively.
 
-**3. Calculating the Copula-based Differential Co-Expression (DC_Copula)**
+**3. Calculating the Copula-based Differential Co-Expression ($DC_{Copula}$)**
 - **Mathematical Description**:
 
-![Bildschirmfoto 2024-04-24 um 09 43 56](https://github.com/prantoamt/gene-coexpress/assets/17933690/c9634a3c-c504-4795-9947-7295d7efff96)
+  $DC_{Copula}(g_i, g_j) = D(C(g_i^{tumor}, g_j^{tumor}), C(g_i^{normal}, g_j^{normal}))$ [_equation (3)_]
 
 In this equation:
 
-- \( g_i \) and \( g_j \) are two genes being compared.
-- \( g_i^{tumor} \) and \( g_j^{tumor} \) are the gene expression profiles of \( g_i \) and \( g_j \) in the tumor condition.
-- \( g_i^{normal} \) and \( g_j^{normal} \) are the gene expression profiles of \( g_i \) and \( g_j \) in the normal condition.
-- \( DC_{Copula}(g_i, g_j) \) is the differential coexpression score for the gene pair \( (g_i, g_j) \).
+- $g_i$ and $g_j$ are two genes being compared.
+- $g_i^{tumor}$ and $g_j^{tumor}$ are the gene expression profiles of $g_i$ and $g_j$ in the tumor condition.
+- $g_i^{normal}$ and $g_j^{normal}$ are the gene expression profiles of $g_i$ and $g_j$ in the normal condition.
+- $DC_{Copula}(g_i, g_j)$ is the differential coexpression score for the gene pair $(g_i, g_j)$.
 
 ***
 
@@ -39,36 +39,32 @@ In this equation:
 **Step 1: Data Preparation**
 
 - **Input Requirements**: 
-    * Input file 1: Path to a tab-separated file that contains the expression for condition 1. First column is named 'Gene' and contains the gene names. All following columns are named after a sample/cell and contain gene expression for each respective gene for the given 
+    * Input file 1: Path to a tab-separated file that contains the expression for the condition 
+      * The first column is named 'Gene' and contains the gene names.
+      * All following columns are named after a sample/cell and contain gene expression for each respective gene for the given 
         sample/cell
-    * Input file 2: Path to a tab-separated file that contains the for condition 2. Structure same as file 1.
+    * Input file 2: Path to a tab-separated file that contains the for condition. Structure same as file 1.
     * Output path: String of the output directory. The directory must exist before the execution of the script!
   
 - **Verification**: Ensure that both matrices contain the same genes in identical order.
 
 **Step 2: Pairing and Transforming Gene Data**
-
-- **Execution**:
-  - For each pair of genes \(i\) and \(j\), construct two matrices: one for each condition by horizontally stacking the expression profiles of \(i\) and \(j\).
+  - For each pair of genes $i$ and $j$, construct two matrices: one for each condition by horizontally stacking the expression profiles of $i$ and $j$.
 
 **Step 3: Generating Pseudo-Observations**
 
-- **Goal**: Convert the expression levels of each gene pair to a scale that aligns with uniform distribution assumptions required for copula modeling.
+  - Convert the expression levels of each gene pair to a scale that aligns with uniform distribution assumptions required for copula modeling.
   
 - **Method**:
   - Rank the expression values, then scale these ranks to the interval [0, 1].
 
 **Step 4: Empirical Copula Construction**
 
-- **Objective**: Establish the joint distribution function for each gene pair in each condition based on the uniform pseudo-observations.
-  
-- **Implementation**:
-  - Calculate the empirical copula from the ranked and scaled data, reflecting how the genes co-vary under each condition.
+  - Establish the joint distribution function **_using equation(1)_** for each gene pair in each condition based on the uniform pseudo-observations (the ranked and scaled data from Step 3), reflecting how the genes co-vary under each condition.
 
 **Step 5: Differential Coexpression Calculation**
 
-- **Analysis**:
-  - Apply the KS test to the empirical copulas from the two conditions to determine the maximum divergence in their joint distribution behaviors.
+  - Apply the KS test (**_equation(2)_**) to the empirical copulas from the two conditions **using _equation(3)_** to determine the maximum divergence in their joint distribution behaviors.
 
 **Step 6: Compiling and Reporting Results**
 
@@ -79,12 +75,6 @@ In this equation:
   * Third column condition: Condition that the edge belongs to
   * Fourth column weight: Weight of the edge (Divergence in their joint distribution)
   
-- **Output Utilization**:
-  - Use this network as a basis for further biological analysis or integration into larger bioinformatics workflows.
-
-***
-
-### Practical Applications and Interpretation
-  
-- **Biological Interpretation**:
-  - High values in this network suggest significant changes in gene coexpression between the two conditions, highlighting potential areas for deeper biological investigation.
+- **Interpretation of the output**:
+    - The nodes correspond to the genes.
+    - Each edge represents the $DC_{Copula}$ score in either condition 1 or 2.
