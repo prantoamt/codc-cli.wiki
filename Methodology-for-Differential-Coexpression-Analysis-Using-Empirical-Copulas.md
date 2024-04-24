@@ -20,6 +20,18 @@
 
   where \(F_{1,n}\) and \(F_{2,n}\) are the empirical distribution functions of the gene pair under the first and second conditions, respectively.
 
+**3. Calculating the Copula-based Differential Co-Expression (DC_Copula)**
+- **Mathematical Description**:
+
+![Bildschirmfoto 2024-04-24 um 09 43 56](https://github.com/prantoamt/gene-coexpress/assets/17933690/c9634a3c-c504-4795-9947-7295d7efff96)
+
+In this equation:
+
+- \( g_i \) and \( g_j \) are two genes being compared.
+- \( g_i^{tumor} \) and \( g_j^{tumor} \) are the gene expression profiles of \( g_i \) and \( g_j \) in the tumor condition.
+- \( g_i^{normal} \) and \( g_j^{normal} \) are the gene expression profiles of \( g_i \) and \( g_j \) in the normal condition.
+- \( DC_{Copula}(g_i, g_j) \) is the differential coexpression score for the gene pair \( (g_i, g_j) \).
+
 ***
 
 ### Computational Steps
