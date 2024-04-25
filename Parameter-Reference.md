@@ -4,12 +4,12 @@ This page provides a comprehensive overview of all the parameters and options av
 
 The Gene-Coexpress tool is designed to be run from the command line. Below are the parameters that you can specify when executing the tool:
 
-### `--inputfile_1`
+### `--input_file_1`
 - **Description**: Path to the TSV file containing gene expression data for the first condition, often a disease state such as "tumor."
 - **Required**: Yes
 - **Example**: `--inputfile_1 /path/to/tumor_data.tsv`
 
-### `--inputfile_2`
+### `--input_file_2`
 - **Description**: Path to the TSV file containing gene expression data for the second condition, typically a control or normal state.
 - **Required**: Yes
 - **Example**: `--inputfile_2 /path/to/normal_data.tsv`
