@@ -23,13 +23,15 @@
 **3. Calculating the Copula-based Differential Co-Expression ($DC_{Copula}$)**
 - **Mathematical Description**:
 
-  $DC_{Copula}(g_i, g_j) = D(C(g_i^{tumor}, g_j^{tumor}), C(g_i^{normal}, g_j^{normal}))$ [_equation (3)_]
+  $DC_{Copula}(g_i, g_j) = 1 - (D(C(g_i^{condition 1}, g_j^{condition 1}), C(g_i^{condition 2}, g_j^{condition 2})))$ [_equation (3)_]
+
+**Note:** $D(C(g_i^{condition 1}, g_j^{condition 1}), C(g_i^{condition 2}, g_j^{condition 2}))$ is treated as the similarity measure between genes. The distance between a gene pair is formulated as $1 - (D(C(g_i^{condition 1}, g_j^{condition 1}), C(g_i^{condition 2}, g_j^{condition 2})))$ which is reffered as $DC_{Copula}(g_i, g_j)$
 
 In this equation:
 
 - $g_i$ and $g_j$ are two genes being compared.
-- $g_i^{tumor}$ and $g_j^{tumor}$ are the gene expression profiles of $g_i$ and $g_j$ in the tumor condition.
-- $g_i^{normal}$ and $g_j^{normal}$ are the gene expression profiles of $g_i$ and $g_j$ in the normal condition.
+- $g_i^{condition 1}$ and $g_j^{condition 1}$ are the gene expression profiles of $g_i$ and $g_j$ in the condition 1.
+- $g_i^{condition 1}$ and $g_j^{condition 1}$ are the gene expression profiles of $g_i$ and $g_j$ in the condition 2.
 - $DC_{Copula}(g_i, g_j)$ is the differential coexpression score for the gene pair $(g_i, g_j)$.
 
 ***
