@@ -1,5 +1,5 @@
 #### Project Overview
-Welcome to the Gene-Coexpress Wiki! This project aims to analyze gene expression data to identify differential coexpression between conditions such as "tumor" and "normal." Utilizing empirical copulas and the Kolmogorov-Smirnov statistic, this method assesses changes in gene expression co-dependency, aiding in the understanding of phenotypic shifts at the molecular level. The tool is made based on the proposed method in [CODC: a Copula-based model to identify differential coexpression.](https://doi.org/10.1038/s41540-020-0137-9).
+Welcome to the Gene-Coexpress Wiki! This project aims to analyze gene expression data to identify differential coexpression between two distinct conditions. Utilizing empirical copulas and the Kolmogorov-Smirnov statistic, this method assesses changes in gene expression co-dependency, aiding in the understanding of phenotypic shifts at the molecular level. The tool is made based on the proposed method in [CODC: a Copula-based model to identify differential coexpression.](https://doi.org/10.1038/s41540-020-0137-9).
 
 ***
 
