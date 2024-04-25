@@ -21,7 +21,7 @@ Docker provides a way to run applications securely isolated in a container, pack
 To analyze your gene expression data, you need to mount the directory containing your TSV files into the Docker container and run the tool as follows:
 
 ```bash
-docker run --rm -v /path/to/your/data:/data your-image-name --inputfile_1 /data/tumor_data.tsv --inputfile_2 /data/normal_data.tsv --output_path /data/output/
+docker run --rm -v /path/to/your/data:/data your-image-name --input_file_1 /data/tumor_data.tsv --input_file_2 /data/normal_data.tsv --output_path /data/output/
 ```
 
 Replace `/path/to/your/data` with the full path to the directory containing your TSV files on your host machine. The command mounts this directory to `/data` inside the Docker container.
