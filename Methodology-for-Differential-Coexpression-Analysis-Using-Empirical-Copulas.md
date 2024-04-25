@@ -23,9 +23,7 @@
 **3. Calculating the Copula-based Differential Co-Expression ($DC_{Copula}$)**
 - **Mathematical Description**:
 
-  $DC_{Copula}(g_i, g_j) = 1 - (D(C(g_i^{condition 1}, g_j^{condition 1}), C(g_i^{condition 2}, g_j^{condition 2})))$ [_equation (3)_]
-
-**Note:** $D(C(g_i^{condition 1}, g_j^{condition 1}), C(g_i^{condition 2}, g_j^{condition 2}))$ is treated as the similarity measure between genes. The distance between a gene pair is formulated as $1 - (D(C(g_i^{condition 1}, g_j^{condition 1}), C(g_i^{condition 2}, g_j^{condition 2})))$ which is reffered as $DC_{Copula}(g_i, g_j)$
+  $DC_{Copula}(g_i, g_j) = D(C(g_i^{condition 1}, g_j^{condition 1}), C(g_i^{condition 2}, g_j^{condition 2}))$ [_equation (3)_]
 
 In this equation:
 
